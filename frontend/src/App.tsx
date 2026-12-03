@@ -2,8 +2,17 @@ import { Routes, Route, Link } from 'react-router-dom'
 import { LibraryPage } from './pages/LibraryPage'
 import { BookPage } from './pages/BookPage'
 import { RecommendationsPage } from './pages/RecommendationsPage'
+<<<<<<< HEAD
 import { ProfilePage } from './pages/ProfilePage'
 import { LoginPage } from './pages/LoginPage'
+=======
+
+<<<<<<< Updated upstream
+const isAuthenticated = false // заглушка вместо реальной авторизации
+=======
+const isAuthenticated = false
+>>>>>>> Stashed changes
+>>>>>>> 5146895 (fix(frontend): fix lint errors and add missing components)
 
 export default function App() {
   return (

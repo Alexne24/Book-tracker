@@ -9,6 +9,7 @@ describe('App', () => {
         <App />
       </BrowserRouter>
     )
+
     expect(screen.getByText('Моя коллекция')).toBeInTheDocument()
   })
 })
