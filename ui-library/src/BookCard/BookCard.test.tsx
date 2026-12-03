@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react'
-import { BookCard } from './BookCard'
+
 import { BookCard as IndexedBookCard } from '../index'
+
+import { BookCard } from './BookCard'
 
 describe('BookCard', () => {
   it('renders title, author and rating', () => {
