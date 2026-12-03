@@ -17,7 +17,16 @@
 ![Рекомендации](docs/Recomend.png)
 
 ## Запуск
+
 ```bash
+# из корня репозитория
 npm install
-cd ../frontend
-npm run dev
+npm run dev           
+```
+
+# отдельные команды
+npm run build
+npm run lint
+npm run lint:fix
+npm run test
+npm run test:coverage
