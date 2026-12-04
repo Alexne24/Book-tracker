@@ -12,8 +12,6 @@ export default [
       'dist/**',
       'node_modules/**',
       'coverage/**',
-      '*.config.js',
-      'vite.config.ts',
       '*.tsbuildinfo'
     ]
   },
@@ -59,6 +57,18 @@ export default [
         'error',
         {
           groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+          pathGroups: [
+            {
+              pattern: 'react',
+              group: 'external',
+              position: 'before'
+            },
+            {
+              pattern: '@/**',
+              group: 'internal'
+            }
+          ],
+          pathGroupsExcludedImportTypes: ['react'],
           'newlines-between': 'always',
           alphabetize: { order: 'asc', caseInsensitive: true }
         }
@@ -66,7 +76,7 @@ export default [
       '@typescript-eslint/no-explicit-any': 'error',
       'react/jsx-uses-react': 'off',
       'react/react-in-jsx-scope': 'off',
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
       ...reactHooks.configs.recommended.rules
     }
   }
