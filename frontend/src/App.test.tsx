@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { BrowserRouter } from 'react-router-dom'
+import { MemoryRouter } from 'react-router-dom'
 
 import App from './App'
 import { login, resetAuthForTests } from './store/auth'
@@ -12,9 +12,12 @@ beforeEach(() => {
 
 it('shows login page when not authenticated', () => {
   render(
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter
+      initialEntries={['/']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <App />
-    </BrowserRouter>
+    </MemoryRouter>
   )
   expect(screen.getByRole('heading', { name: 'Вход' })).toBeInTheDocument()
 })
@@ -22,9 +25,12 @@ it('shows login page when not authenticated', () => {
 it('renders library page at root route when authenticated', () => {
   login('Тест')
   render(
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter
+      initialEntries={['/']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <App />
-    </BrowserRouter>
+    </MemoryRouter>
   )
-  expect(screen.getByText('Моя коллекция')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Моя коллекция' })).toBeInTheDocument()
 })

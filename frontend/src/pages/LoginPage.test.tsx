@@ -10,7 +10,10 @@ beforeEach(() => resetAuthForTests())
 
 it('logs in and navigates to /', async () => {
   render(
-    <MemoryRouter initialEntries={['/login']}>
+    <MemoryRouter
+      initialEntries={['/login']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/" element={<div>home</div>} />
@@ -24,7 +27,7 @@ it('logs in and navigates to /', async () => {
 
 it('shows error for empty name', async () => {
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <LoginPage />
     </MemoryRouter>
   )

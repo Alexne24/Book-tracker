@@ -9,7 +9,7 @@ beforeEach(() => resetBooksForTests())
 
 it('shows empty hint when collection is empty', () => {
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <RecommendationsPage />
     </MemoryRouter>
   )
@@ -19,7 +19,7 @@ it('shows empty hint when collection is empty', () => {
 it('lists want-to-read books', () => {
   addBook({ title: '1984', author: 'Оруэлл', status: 'want' })
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <RecommendationsPage />
     </MemoryRouter>
   )
