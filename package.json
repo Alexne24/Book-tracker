@@ -1,0 +1,14 @@
+{
+  "name": "book-tracker",
+  "private": true,
+  "type": "module",
+  "workspaces": ["frontend", "ui-library"],
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w ui-library && npm run build -w frontend",
+    "lint": "npm run lint -w ui-library && npm run lint -w frontend",
+    "lint:fix": "npm run lint:fix -w ui-library && npm run lint:fix -w frontend",
+    "test": "npm run test -w ui-library && npm run test -w frontend",
+    "test:coverage": "npm run test:coverage -w ui-library && npm run test:coverage -w frontend"
+  }
+}
