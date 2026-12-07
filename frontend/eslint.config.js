@@ -12,7 +12,6 @@ export default [
       'dist/**',
       'node_modules/**',
       'coverage/**',
-      'jest.config.js',
       '*.tsbuildinfo'
     ]
   },
