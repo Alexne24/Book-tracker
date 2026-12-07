@@ -6,5 +6,5 @@ export default {
     '^@book-tracker/ui-library$': '<rootDir>/../ui-library/src/index.ts',
     '\\.module\\.css$': 'identity-obj-proxy'
   },
-  setupFilesAfterEnv: ['@testing-library/jest-dom']
+  setupFilesAfterEnv: ['@testing-library/jest-dom', '<rootDir>/src/jest.setup.ts']
 }
