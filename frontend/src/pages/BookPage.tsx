@@ -23,6 +23,7 @@ export function BookPage() {
   const [author, setAuthor] = useState(book?.author ?? '')
   const [status, setStatus] = useState<BookStatus>(book?.status ?? 'want')
   const [genre, setGenre] = useState<Genre>(book?.genre ?? 'other')
+  const [error, setError] = useState<string | null>(null)
 
   if (!book) {
     return (
@@ -52,10 +53,24 @@ export function BookPage() {
     }
 
     if (!title.trim() || !author.trim()) {
+      setError('Заполните название и автора')
+
       return
     }
 
-    updateBook(book.id, { title, author, status, genre })
+    const result = updateBook(book.id, { title, author, status, genre })
+
+    if (!result.ok) {
+      setError(
+        result.reason === 'duplicate'
+          ? 'Такая книга уже есть в коллекции'
+          : 'Книга не найдена'
+      )
+
+      return
+    }
+
+    setError(null)
     setEditing(false)
   }
 
@@ -68,6 +83,7 @@ export function BookPage() {
     setAuthor(book.author)
     setStatus(book.status)
     setGenre(book.genre)
+    setError(null)
     setEditing(false)
   }
 
@@ -112,6 +128,11 @@ export function BookPage() {
                 </option>
               ))}
             </select>
+            {error && (
+              <p className={styles.error} role="alert">
+                {error}
+              </p>
+            )}
             <div style={{ display: 'flex', gap: 8 }}>
               <button className={styles.buttonPrimary} type="submit">
                 Сохранить

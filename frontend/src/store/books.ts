@@ -115,7 +115,30 @@ export interface UpdateBookInput {
   genre?: Genre
 }
 
-export function updateBook(id: string, patch: UpdateBookInput): void {
+export type UpdateBookResult =
+  | { ok: true }
+  | { ok: false; reason: 'duplicate' | 'not_found' }
+
+export function updateBook(id: string, patch: UpdateBookInput): UpdateBookResult {
+  const current = books.find((b) => b.id === id)
+
+  if (!current) {
+    return { ok: false, reason: 'not_found' }
+  }
+
+  const nextTitle = patch.title !== undefined ? patch.title.trim() : current.title
+  const nextAuthor = patch.author !== undefined ? patch.author.trim() : current.author
+  const exists = books.some(
+    (b) =>
+      b.id !== id &&
+      b.title.toLowerCase() === nextTitle.toLowerCase() &&
+      b.author.toLowerCase() === nextAuthor.toLowerCase()
+  )
+
+  if (exists) {
+    return { ok: false, reason: 'duplicate' }
+  }
+
   books = books.map((b) => {
     if (b.id !== id) {
       return b
@@ -123,8 +146,8 @@ export function updateBook(id: string, patch: UpdateBookInput): void {
 
     return {
       ...b,
-      title: patch.title !== undefined ? patch.title.trim() : b.title,
-      author: patch.author !== undefined ? patch.author.trim() : b.author,
+      title: nextTitle,
+      author: nextAuthor,
       status: patch.status !== undefined ? patch.status : b.status,
       rating:
         patch.rating !== undefined
@@ -135,6 +158,8 @@ export function updateBook(id: string, patch: UpdateBookInput): void {
   })
   persist()
   emit()
+
+  return { ok: true }
 }
 
 export function resetBooksForTests(): void {
