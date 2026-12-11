@@ -1,0 +1,143 @@
+.page {
+  max-width: 760px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0 0 12px;
+}
+
+.header .title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 28px 0 10px;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.text {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fffdf9;
+  color: var(--text);
+  font: inherit;
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.buttonPrimary,
+.buttonSecondary,
+.buttonDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+  border: 1px solid transparent;
+}
+
+.buttonPrimary {
+  background: var(--accent);
+  color: #fff8ef;
+}
+
+.buttonPrimary:hover {
+  background: var(--primary);
+}
+
+.buttonSecondary {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+.buttonSecondary:hover {
+  background: #efe3d3;
+}
+
+.buttonDanger {
+  background: #fff;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.buttonDanger:hover {
+  background: var(--error);
+  color: #fff;
+}
+
+.buttonPrimary:active,
+.buttonSecondary:active,
+.buttonDanger:active {
+  transform: translateY(1px);
+}
+
+.error {
+  color: var(--error);
+  margin: 10px 0 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.meta {
+  display: block;
+  color: var(--muted);
+  margin: -6px 0 14px 4px;
+  font-size: 0.9rem;
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(91, 58, 41, 0.08);
+}
