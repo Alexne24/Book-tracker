@@ -14,6 +14,7 @@ describe('AddBookForm', () => {
     render(<AddBookForm onAdded={onAdded} />)
     await userEvent.type(screen.getByLabelText('Название'), '1984')
     await userEvent.type(screen.getByLabelText('Автор'), 'Оруэлл')
+    await userEvent.selectOptions(screen.getByLabelText('Жанр'), 'classic')
     await userEvent.click(screen.getByText('Сохранить'))
     expect(onAdded).toHaveBeenCalled()
   })
@@ -35,9 +36,10 @@ describe('AddBookForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Заполните')
   })
 
-  it('changes status select', async () => {
+  it('changes status and genre selects', async () => {
     render(<AddBookForm />)
     await userEvent.selectOptions(screen.getByLabelText('Статус'), 'done')
+    await userEvent.selectOptions(screen.getByLabelText('Жанр'), 'science')
     await userEvent.type(screen.getByLabelText('Название'), 'X')
     await userEvent.type(screen.getByLabelText('Автор'), 'Y')
     await userEvent.click(screen.getByText('Сохранить'))

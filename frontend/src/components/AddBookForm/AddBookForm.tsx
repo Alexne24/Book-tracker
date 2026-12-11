@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { addBook } from '../../store/books'
-import { STATUS_LABELS } from '../../types'
-import type { BookStatus } from '../../types'
+import { GENRE_LABELS, STATUS_LABELS } from '../../types'
+import type { BookStatus, Genre } from '../../types'
 
 import styles from './AddBookForm.module.css'
 
@@ -11,11 +11,13 @@ interface AddBookFormProps {
 }
 
 const STATUSES: BookStatus[] = ['want', 'reading', 'done']
+const GENRES: Genre[] = ['fantasy', 'science', 'detective', 'classic', 'history', 'other']
 
 export function AddBookForm({ onAdded }: AddBookFormProps) {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [status, setStatus] = useState<BookStatus>('want')
+  const [genre, setGenre] = useState<Genre>('other')
   const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>): void {
@@ -28,7 +30,7 @@ export function AddBookForm({ onAdded }: AddBookFormProps) {
       return
     }
 
-    const result = addBook({ title, author, status })
+    const result = addBook({ title, author, status, genre })
 
     if (!result.ok) {
       setError('Такая книга уже есть в коллекции')
@@ -39,6 +41,7 @@ export function AddBookForm({ onAdded }: AddBookFormProps) {
     setTitle('')
     setAuthor('')
     setStatus('want')
+    setGenre('other')
     onAdded?.()
   }
 
@@ -64,6 +67,17 @@ export function AddBookForm({ onAdded }: AddBookFormProps) {
         {STATUSES.map((s) => (
           <option key={s} value={s}>
             {STATUS_LABELS[s]}
+          </option>
+        ))}
+      </select>
+      <select
+        value={genre}
+        onChange={(e) => setGenre(e.target.value as Genre)}
+        aria-label="Жанр"
+      >
+        {GENRES.map((g) => (
+          <option key={g} value={g}>
+            {GENRE_LABELS[g]}
           </option>
         ))}
       </select>

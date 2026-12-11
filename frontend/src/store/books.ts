@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import type { Book, BookStatus } from '../types'
+import type { Book, BookStatus, Genre } from '../types'
 
 const STORAGE_KEY = 'book-tracker:books'
 
@@ -53,6 +53,7 @@ export interface AddBookInput {
   title: string
   author: string
   status: BookStatus
+  genre: Genre
 }
 
 export type AddBookResult =
@@ -77,7 +78,8 @@ export function addBook(input: AddBookInput): AddBookResult {
     title,
     author,
     status: input.status,
-    rating: 0
+    rating: 0,
+    genre: input.genre
   }
 
   books = [...books, book]
@@ -110,6 +112,7 @@ export interface UpdateBookInput {
   author?: string
   status?: BookStatus
   rating?: number
+  genre?: Genre
 }
 
 export function updateBook(id: string, patch: UpdateBookInput): void {
@@ -126,7 +129,8 @@ export function updateBook(id: string, patch: UpdateBookInput): void {
       rating:
         patch.rating !== undefined
           ? Math.max(0, Math.min(5, Math.round(patch.rating)))
-          : b.rating
+          : b.rating,
+      genre: patch.genre !== undefined ? patch.genre : b.genre
     }
   })
   persist()

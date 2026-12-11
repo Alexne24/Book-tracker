@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 
 import { AddBookForm } from '../components/AddBookForm/AddBookForm'
 import { useBooks } from '../store/books'
-import { STATUS_LABELS } from '../types'
+import { GENRE_LABELS, STATUS_LABELS } from '../types'
 
 import styles from './pages.module.css'
 
@@ -32,7 +32,9 @@ export function LibraryPage() {
             <Link to={`/book/${b.id}`}>
               <BookCard title={b.title} author={b.author} rating={b.rating} />
             </Link>
-            <span className={styles.meta}>Статус: {STATUS_LABELS[b.status]}</span>
+            <span className={styles.meta}>
+              Жанр: {GENRE_LABELS[b.genre]} · Статус: {STATUS_LABELS[b.status]}
+            </span>
           </li>
         ))}
       </ul>

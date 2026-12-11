@@ -14,18 +14,19 @@ beforeEach(() => {
 
 describe('books store', () => {
   it('adds a book', () => {
-    const res = addBook({ title: '1984', author: 'Оруэлл', status: 'want' })
+    const res = addBook({ title: '1984', author: 'Оруэлл', status: 'want', genre: 'classic' })
 
     expect(res.ok).toBe(true)
 
     if (res.ok) {
       expect(getBook(res.book.id)?.title).toBe('1984')
+      expect(getBook(res.book.id)?.genre).toBe('classic')
     }
   })
 
   it('rejects duplicate (case-insensitive)', () => {
-    addBook({ title: '1984', author: 'Оруэлл', status: 'want' })
-    const res = addBook({ title: '  1984 ', author: 'ОРУЭЛЛ', status: 'done' })
+    addBook({ title: '1984', author: 'Оруэлл', status: 'want', genre: 'classic' })
+    const res = addBook({ title: '  1984 ', author: 'ОРУЭЛЛ', status: 'done', genre: 'classic' })
 
     expect(res.ok).toBe(false)
   })
@@ -35,13 +36,13 @@ describe('books store', () => {
   })
 
   it('persists to localStorage', () => {
-    addBook({ title: 'X', author: 'Y', status: 'reading' })
+    addBook({ title: 'X', author: 'Y', status: 'reading', genre: 'other' })
 
     expect(localStorage.getItem('book-tracker:books')).toContain('X')
   })
 
   it('sets and clamps rating', () => {
-    const res = addBook({ title: 'X', author: 'Y', status: 'done' })
+    const res = addBook({ title: 'X', author: 'Y', status: 'done', genre: 'other' })
 
     if (!res.ok) throw new Error('add failed')
 
@@ -56,7 +57,7 @@ describe('books store', () => {
   })
 
   it('removes a book', () => {
-    const res = addBook({ title: 'X', author: 'Y', status: 'want' })
+    const res = addBook({ title: 'X', author: 'Y', status: 'want', genre: 'other' })
 
     if (!res.ok) throw new Error('add failed')
 
@@ -64,22 +65,23 @@ describe('books store', () => {
     expect(getBook(res.book.id)).toBeUndefined()
   })
 
-  it('updates title, author and status', () => {
-    const res = addBook({ title: 'X', author: 'Y', status: 'want' })
+  it('updates title, author, status and genre', () => {
+    const res = addBook({ title: 'X', author: 'Y', status: 'want', genre: 'other' })
 
     if (!res.ok) throw new Error('add failed')
 
-    updateBook(res.book.id, { title: 'Z', author: 'W', status: 'done' })
+    updateBook(res.book.id, { title: 'Z', author: 'W', status: 'done', genre: 'fantasy' })
 
     const updated = getBook(res.book.id)
 
     expect(updated?.title).toBe('Z')
     expect(updated?.author).toBe('W')
     expect(updated?.status).toBe('done')
+    expect(updated?.genre).toBe('fantasy')
   })
 
   it('clamps rating in updateBook', () => {
-    const res = addBook({ title: 'X', author: 'Y', status: 'want' })
+    const res = addBook({ title: 'X', author: 'Y', status: 'want', genre: 'other' })
 
     if (!res.ok) throw new Error('add failed')
 

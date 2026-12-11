@@ -3,12 +3,13 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { getBook, removeBook, setRating, updateBook, useBooks } from '../store/books'
-import { STATUS_LABELS } from '../types'
-import type { BookStatus } from '../types'
+import { GENRE_LABELS, STATUS_LABELS } from '../types'
+import type { BookStatus, Genre } from '../types'
 
 import styles from './pages.module.css'
 
 const STATUSES: BookStatus[] = ['want', 'reading', 'done']
+const GENRES: Genre[] = ['fantasy', 'science', 'detective', 'classic', 'history', 'other']
 
 export function BookPage() {
   const { id } = useParams()
@@ -21,6 +22,7 @@ export function BookPage() {
   const [title, setTitle] = useState(book?.title ?? '')
   const [author, setAuthor] = useState(book?.author ?? '')
   const [status, setStatus] = useState<BookStatus>(book?.status ?? 'want')
+  const [genre, setGenre] = useState<Genre>(book?.genre ?? 'other')
 
   if (!book) {
     return (
@@ -49,7 +51,11 @@ export function BookPage() {
       return
     }
 
-    updateBook(book.id, { title, author, status })
+    if (!title.trim() || !author.trim()) {
+      return
+    }
+
+    updateBook(book.id, { title, author, status, genre })
     setEditing(false)
   }
 
@@ -61,6 +67,7 @@ export function BookPage() {
     setTitle(book.title)
     setAuthor(book.author)
     setStatus(book.status)
+    setGenre(book.genre)
     setEditing(false)
   }
 
@@ -93,6 +100,18 @@ export function BookPage() {
                 </option>
               ))}
             </select>
+            <select
+              className={styles.input}
+              aria-label="Жанр"
+              value={genre}
+              onChange={(e) => setGenre(e.target.value as Genre)}
+            >
+              {GENRES.map((g) => (
+                <option key={g} value={g}>
+                  {GENRE_LABELS[g]}
+                </option>
+              ))}
+            </select>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className={styles.buttonPrimary} type="submit">
                 Сохранить
@@ -106,6 +125,7 @@ export function BookPage() {
           <>
             <h1 className={styles.title}>{book.title}</h1>
             <p className={styles.text}>{book.author}</p>
+            <p className={styles.text}>Жанр: {GENRE_LABELS[book.genre]}</p>
             <p className={styles.text}>Статус: {STATUS_LABELS[book.status]}</p>
             <p className={styles.text}>Рейтинг: {book.rating}/5</p>
           </>
